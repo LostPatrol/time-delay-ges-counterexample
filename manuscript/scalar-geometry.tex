@@ -1,0 +1,399 @@
+% scalar-geometry for the MCSS manuscript and its proof supplement.
+\subsection{Definable intervals for inversion}\label{sec:tubes}
+
+Fix an active sign \(\sigma\) and put \(g(r,b)=\sigma F(\sigma r,b)/r\).
+For each of the two sequences in \eqref{eq:fast}, use definable
+curve selection at \((1/r,b/r,1/\abs g)=(0,q^\pm_\sigma,0)\)
+in the image corresponding to the designated sign of \(g\).
+The first coordinate is positive along the selected curve and tends to
+zero, so eventual strict monotonicity allows reparametrizing by \(r\).
+This gives definable \(b^\pm(r)\) on an entire tail with the indicated
+limits. Between them the ratios \(b/r\) are uniformly within \(o(1)\)
+of \(J_\sigma\).
+
+The map \(b\mapsto g(r,b)\) is continuous and has a uniformly finite
+partition into monotone intervals. To obtain a partition with definable
+boundaries, mark the endpoints and the points where \(g(r,\cdot)\)
+has no neighborhood of strict increase, strict decrease, or constancy.
+The condition defining a mark is definable, and the marked fibers
+are finite by monotonicity. The pieces between them are monotone.
+Uniform finiteness and eventual constancy of the number of marks
+allow ordering them as finitely many definable functions of \(r\)
+on a tail. The values of \(g\) at the boundaries have extended real
+limits. Among the boundaries with infinite limits, choose a
+successive pair of opposite signs. All boundary values between them
+have finite limits.
+
+Choose \(C_0>0\) larger than the absolute finite limits between the
+pair. All intervening boundary values lie in \((-C_0,C_0)\) on
+a common tail. For fixed \(C>C_0\), cut at levels \(+C\) and \(-C\) in the
+monotone pieces adjoining the selected boundaries, on a sufficiently
+large \(r\)-tail. If the selected boundaries are consecutive in the
+full partition, both cut points lie in one monotone piece. The
+intermediate pieces stay between the cut levels by monotonicity.
+Cut points may be chosen by first or last hits as appropriate for
+the order. Denote the resulting endpoints by \(\ell_C(r)\le u_C(r)\).
+They are definable and satisfy
+\begin{equation}\label{eq:range}
+ F\bigl(\sigma r,[\ell_C(r),u_C(r)]\bigr)=[-Cr,Cr].
+\end{equation}
+For two fixed levels \(C<C'\), the larger interval contains the
+smaller for all sufficiently large \(r\). The normalized endpoints
+have limits \(\ell_C^\infty,u_C^\infty\) in \(J_\sigma\).
+Their nested intervals have closure of union
+\(I_\sigma\subseteq J_\sigma\), a compact interval.
+The derivative of either endpoint tends to the corresponding ratio
+limit, since the derivative has an extended limit by definability
+and the mean value theorem identifies it with the finite ratio limit.
+We take a tail on which both endpoints are \(C^1\) with bounded
+derivative, and extend them by line segments to zero at \(r=0\).
+This defines ordered Lipschitz endpoints on \([0,\infty)\).
+
+If \(I_\sigma=\{q\}\), the normalized endpoints and their derivatives
+all converge to \(q\) for each fixed \(C\). Otherwise, on every compact
+interval in \(\operatorname{int} I_\sigma\), \(g(r,qr)\) is bounded
+by a sufficiently large fixed level \(C\) for all large \(r\).
+Its pointwise limit \(L_\sigma(q)\) is finite and definable there.
+Away from finitely many points of the interior, the convergence is
+uniform on a compact neighborhood. Indeed, apply the same fiberwise
+monotone partition to \(q\mapsto g(r,qr)\) on \(J_\sigma\).
+Remove the limits of the finitely many partition boundaries and
+the finitely many discontinuities of \(L_\sigma\).
+On every remaining compact subinterval the functions are eventually
+monotone in \(q\); comparison at finitely many mesh points and
+continuity of the limit give uniform convergence. Such regular
+neighborhoods occur arbitrarily close to each endpoint of a
+nondegenerate \(I_\sigma\).
+
+\subsection{Prescribing a predecessor phase}\label{sec:lift}
+
+Assume both signs are active. Let \(a_R:[0,\tau]\to\mathbb R\) be a
+definable Lipschitz family with zero endpoints,
+\(\norm{a_R}_\infty\le M_0R\) and
+\(\norm{a_R'}_\infty\le L_0R\) a.e. We construct a preceding family
+\(b_R\) with zero endpoints and Lipschitz bound \(O(R)\).
+At a nonzero \(a_R(s)\) use the interval from \eqref{eq:range} for
+\(\sigma=\operatorname{sgn}a_R(s)\), \(r=\abs{a_R(s)}\).
+Let \(\ell,u\) denote its extended endpoints as functions of \(a_R(s)\)
+and set both to zero at \(a_R(s)=0\). They are Lipschitz in \(a_R(s)\)
+also across zero. Choose \(\eta>0\), then a fixed
+\(C>\max(C_0,L_0/\eta)\) for both signs. When \(\abs{a_R}\ge\eta R\)
+choose a definable inverse giving \(F(a_R,b)=a_R'\) where the
+derivative exists. In the low-amplitude region choose an inverse
+giving \(F(a_R,b)=0\) on the tails where available, and any point
+in the extended interval on the complementary bounded range.
+At the exceptional phase points the same interval gives a definable
+selection regardless of the derivative. The derivative on its
+domain is definable by the limit formula. Write each selection
+as \(\ell+(u-\ell)\theta_R\), \(0\le\theta_R\le1\), using \(0\)
+at a zero width. For \(K>0\) put
+\[
+ \widehat\theta_R(s)=\inf_{t\in[0,\tau]}
+                 \{\theta_R(t)+K\abs{s-t}\},
+ \qquad b_R=\ell+(u-\ell)\widehat\theta_R .
+\]
+The infimum is definable, valued in \([0,1]\), and \(K\)-Lipschitz.
+Thus \(b_R\) has the claimed endpoint and derivative bounds with \(K\)
+fixed.
+
+For a fixed selection family the number of monotone pieces of
+\(\theta_R\) is uniformly bounded, and its total variation is
+bounded by a constant \(V_0\), including jumps and isolated
+values. The set \(\{\abs{\theta_R'}>K\}\) has measure at most
+\(V_0/K\); the number of its components is uniformly bounded in
+\((R,K)\). The number of points of nondifferentiability, jumps,
+and phase endpoints is uniformly bounded as well. Enlarge their
+union and the derivative-threshold set by \(1/K\) on each side.
+The enlarged set has length \(O(1/K)\), uniformly in \(R\).
+Outside it, \(\theta_R\) is \(K\)-Lipschitz up to distance \(1/K\)
+by the mean value theorem, while farther points cannot lower
+the infimum because \(0\le\theta_R\le1\).
+Hence the infimum leaves the selection unchanged there.
+
+On the unchanged high region the input residual vanishes.
+On the unchanged low region the residual is \(a_R'\) plus a uniformly
+bounded term from the bounded-range extension. Uniform monotonicity
+counts for \(a_R\) imply
+\(\int_{\abs{a_R}\le\eta R}\abs{a_R'}\le2J\eta R\) for some
+fixed \(J\); hence its squared residual integral is
+\(O(\eta R^2)+O(1)\), with the coefficient of \(\eta R^2\)
+independent of \(C,K\). On the enlarged set the residual has
+magnitude at most \((L_0+CM_0)R+O(1)\) by \eqref{eq:range}
+and compactness of the bounded extension. Taking \(\eta\) small,
+then \(C\) large enough, then \(K\) large, and finally \(R\to\infty\),
+makes the normalized squared residual arbitrarily small.
+The entire smoothed phase stays in the selected intervals. In
+particular,
+\begin{equation}\label{eq:tube-global}
+ \operatorname{dist}\bigl(b_R(s),\,\abs{a_R(s)} I_\sigma\bigr)
+     =o(R)\quad\text{uniformly in }s,\quad \sigma=\operatorname{sgn}a_R(s).
+\end{equation}
+For large \(\abs{a_R}\) this follows from endpoint ratio limits,
+and for bounded \(\abs{a_R}\) it follows from boundedness of the
+extended intervals. At zero, \(b_R=0\).
+
+\paragraph{Prescribed intervals in a nondegenerate tube.}
+On finitely many fixed closed intervals suppose \(a_R/R\to v\)
+and \(a_R'/R\to v'\) uniformly, with essential sup for derivatives.
+Here \(v\) is bounded away from zero with the active sign \(\sigma\).
+Given a fixed definable Lipschitz waveform \(v_-\), suppose
+\(v_-/\abs v\) lies in the interior of a compact regular
+neighborhood from Section~\ref{sec:tubes}. Choose \(C\) large
+enough to include this neighborhood strictly inside the
+limiting tube. Then \(Rv_-\) fits inside the actual tube with
+uniform margin proportional to \(R\) for large \(R\).
+On those intervals use the inverse coordinate
+\(\theta_R=(Rv_--\ell)/(u-\ell)\) in the selection instead.
+Its Lipschitz constant there is bounded independently of \(R\):
+the numerator and denominator are \(O(R)\) with Lipschitz
+constants \(O(R)\), and the denominator is bounded below by \(cR\).
+Taking \(K\) above this bound leaves the selection unchanged at
+distance at least \(1/K\) from each end of a prescribed interval.
+There \(b_R=Rv_-\), and the derivative equals \(Rv_-'\) a.e.
+The normalized residual there is bounded by
+\begin{equation}\label{eq:mismatch}
+ \operatorname*{ess\,sup}
+ \abs{v'-\sigma\abs v L_\sigma(v_-/\abs v)}+o(1).
+\end{equation}
+The uniform convergence on a neighborhood applies to the actual
+ratio \(Rv_-/\abs{a_R}\) and radii \(\abs{a_R}\ge cR\).
+The discarded endpoint strips are added to the enlarged set,
+with length at most \(2m/K\) for \(m\) intervals.
+Thus all energy outside the preserved prescribed intervals
+can be made arbitrarily small after dividing by \(R^2\).
+
+\paragraph{Preservation in a singleton tube.}
+If \(I_\sigma=\{q\}\), no prescription is needed. On any
+fixed intervals with \(a_R/R\to v\) and \(a_R'/R\to v'\) as
+above, we have
+\begin{equation}\label{eq:singleton}
+ b_R/R\to q\abs v,\qquad b_R'/R\to q(\abs v)' .
+\end{equation}
+Indeed the endpoint derivatives with respect to \(\abs{a_R}\)
+tend uniformly to \(q\), and the term
+\((u-\ell)\widehat\theta_R'/R\) tends uniformly to zero a.e.
+because \(u-\ell=o(R)\) and \(K\) is fixed. These conclusions
+hold on the same intervals, including where the selection
+needed regularization.
+
+\subsection{The two-sign argument}\label{sec:platform}
+
+For \(\sigma,\eta\in\{-1,1\}\), let
+\(m_{\sigma\eta}=(A_\sigma/A_\eta)\max_{q\in I_\sigma}\pos{\eta q}\).
+All weights lie in \([0,1]\). Define the weighted amplitude
+\(p_*(a)=\pos a/A_++\pos{-a}/A_-\).
+For nonzero \(a_R,b_R\) with signs \(\sigma,\eta\),
+\eqref{eq:tube-global} gives
+\begin{equation}\label{eq:weighted}
+ p_*(b_R)\le m_{\sigma\eta}\,p_*(a_R)+o(R)
+\end{equation}
+uniformly, by the Lipschitz property of the positive part.
+If a waveform value vanishes, the bound holds with the same
+error or its predecessor also vanishes. Edges are oriented
+from current to predecessor phase.
+
+\paragraph{No cycle of unit weights.}
+The maximum length-\(N\) path product \(g_N\) tends to zero.
+Any two-edge subpath on two vertices contains a weight strictly
+below \(1\), since two consecutive unit edges would give a
+unit self-loop or a unit two-cycle. The number of weights is finite.
+Choose a last phase \(\xi_N^R=\sigma A_\sigma R\psi\) for a
+piecewise linear trapezoid \(\psi\) of height one and zero endpoints.
+After fixing \(N\), perform \(N\) successive basic lifts from
+\(\xi_N^R\) back to \(\xi_0^R\) with total residual energy at
+most \(\epsilon R^2\). By \eqref{eq:weighted},
+\(\norm{\xi_0^R}_\infty\le A_{\max}g_N R+o(R)\).
+The zero endpoints allow concatenation, with \(\xi_0^R\) on the
+initial history and \(\xi_j^R\) on phase \(j\), \(1\le j\le N\).
+On each phase the input is the residual
+\begin{equation}\label{eq:actual-residual}
+ w_j(s)=(\xi_j^R)'(s)-F\bigl(\xi_j^R(s),\xi_{j-1}^R(s)\bigr).
+\end{equation}
+The Lipschitz waveforms and the uniqueness of solutions identify
+this concatenation with the actual trajectory for this input.
+At a final peak, \eqref{eq:E} implies
+\(c_1 A_{\min}^2\le c_2 A_{\max}^2g_N^2+c_4\epsilon+o(1)\).
+First choosing \(N\) large and then \(\epsilon>0\) small
+contradicts the inequality.
+
+\paragraph{A cycle of unit weights.}
+Fix an energy budget \(\epsilon>0\) and choose \(N\) with
+\begin{equation}\label{eq:choose-N}
+ c_3 N\tau A_{\min}^2/72>4c_2 A_{\max}^2+c_4\epsilon .
+\end{equation}
+Take a path \(\sigma_N\to\cdots\to\sigma_0\) on the unit cycle.
+For a unit edge \(j\), the endpoint
+\(q_j^*=\sigma_{j-1}A_{\sigma_{j-1}}/A_{\sigma_j}\)
+lies in \(I_{\sigma_j}\). If the interval is a singleton take
+\(q_j=q_j^*\); otherwise take a regular interior \(q_j\) of
+the same sign with
+\(\theta_j=(A_{\sigma_j}/A_{\sigma_{j-1}})\abs{q_j}>1-1/(8N)\).
+For singleton edges \(\theta_j=1\). Take
+\(\zeta_N=1\), \(\zeta_{j-1}=\theta_j\zeta_j\), so all
+\(\zeta_j\ge7/8\). Choose slopes in forward order, taking \(k_0=0\),
+\(k_j=k_{j-1}\) on a singleton edge and
+\(k_j=L_{\sigma_j}(q_j)\) otherwise. Define
+\begin{equation}\label{eq:local-waves}
+ v_j(s)=\sigma_jA_{\sigma_j}\zeta_j(1+k_js).
+\end{equation}
+Then \(v_{j-1}/\abs{v_j}=q_j\) at \(s=0\), and everywhere
+on a short interval for singleton edges. On each other edge
+\(v_j'(0)=\sigma_j\abs{v_j(0)}L_{\sigma_j}(q_j)\).
+Fix \(\rho>0\) with \(2N\tau\rho^2<\epsilon/2\).
+For all edges at once, choose \(h>0\) small enough that the
+weighted magnitudes on \([0,h]\) are in \([1/2,2]\), and on
+nondegenerate edges the ratio stays strictly inside its regular
+neighborhood and the mismatch in \eqref{eq:mismatch} is at most
+\(\rho\). This uses continuity at the chosen interior ratios.
+
+Choose a fixed integer \(m\) so that \(\tau/(4m)\le h\).
+Place \(m\) intervals of length \(\tau/(4m)\) in the phase,
+with positive gaps. In each use the original left endpoint
+as the origin for \eqref{eq:local-waves}. Define only the last
+phase \(\xi_N^R\) directly: on these intervals take \(Rv_N\), and
+interpolate over the gaps to continuous zero endpoints.
+Now lift backward. On each surviving interval the current phase
+and its derivative, after division by \(R\), approach the chosen
+local waveform and derivative uniformly (a.e. for derivatives).
+For a singleton edge \eqref{eq:singleton} propagates this property
+on the same intervals. For a nondegenerate edge the prescribed
+lift makes the predecessor agree exactly with \(Rv_{j-1}\)
+on the trimmed intervals, using the original local time.
+This propagates the same induction property to the next lift.
+
+At each step choose \(\eta\) small, then choose \(C\) to
+cover the required derivative and any prescribed ratios,
+then choose \(K\) large. The normalized residual energy outside
+any retained prescriptions can be made at most \(\epsilon/(2N)\)
+for large \(R\), and the loss of interval length at that step
+is at most \(\tau/(8N)\) by choosing \(2m/K\) accordingly.
+On preserved prescriptions the normalized residual is at most
+\(\rho+o(1)\) in essential sup. Each earlier constructed family
+and its bounds are fixed when making the next choice. Only
+after these finitely many choices is \(R\) taken large.
+Consequently the sum of the input energies is at most
+\(\epsilon R^2\). There is one common set of phase positions
+of measure at least \(\tau/8\) on which every waveform has
+\(\abs{\xi_j^R}\ge A_{\min}R/3\). The construction is illustrated
+in Figure~\ref{fig:platforms}. Over the entire phase,
+\eqref{eq:weighted} bounds the initial norm by
+\(2A_{\max}R+o(R)\), since the last phase has weighted amplitude at
+most \(2R\).
+
+\begin{figure}[t]
+ \centering
+ \begin{tikzpicture}[x=0.95cm,y=0.49cm, every node/.style={font=\small}]
+ \foreach \y/\labeltext in {3/{\(\xi_3\)},2/{\(\xi_2\)},1/{\(\xi_1\)},0/{\(\xi_0\)}}{
+   \draw[black!46] (0,\y)--(10,\y);
+   \node[anchor=east] at (-0.16,\y) {\labeltext};
+ }
+ \foreach \a in {1,4.4,7.8}{
+   \draw[very thick,blue!65!black] (\a,3)--++(1.2,0);
+   \foreach \y in {2,1}{
+     \draw[very thick,blue!65!black] ({\a+0.13},\y)--++(0.94,0);
+   }
+   \draw[very thick,blue!65!black] ({\a+0.24},0)--++(0.72,0);
+   \draw[densely dotted,blue!65!black] ({\a+0.24},0)--({\a+0.24},3);
+   \draw[densely dotted,blue!65!black] ({\a+0.96},0)--({\a+0.96},3);
+ }
+ \draw[->] (0,-0.55)--(10,-0.55) node[anchor=west]{\(s\)};
+ \node[below] at (0,-0.55){\(0\)};
+ \node[below] at (10,-0.55){\(\tau\)};
+ \end{tikzpicture}
+ \caption{Phase positions used by a backward lift. The schematic shows
+ three local intervals, with trimming on nondegenerate edges and
+ preservation on a singleton edge. The common intervals are marked
+ by the dotted boundaries.}
+ \label{fig:platforms}
+\end{figure}
+
+Concatenate these phases with the input \eqref{eq:actual-residual}.
+The resulting single trajectory has
+\(\int_0^{N\tau}x^2\ge N\tau A_{\min}^2 R^2/72\) by the common
+set. Its input energy and initial norm contradict \eqref{eq:E}
+by \eqref{eq:choose-N}. This uses all phase constraints on one
+trajectory. Only the prescribed waveform families required
+definability.
+
+\subsection{The one-sign argument}\label{sec:single-sign}
+
+Let \(\sigma\) be the sole active sign.
+An outward sequence with limiting delayed ratio zero is impossible.
+It would give a definable \(b(a)=o(a)\) with
+\(\sigma F(\sigma a,b(a))/a\to+\infty\) by the curve selection
+used above. Starting at \(x(0)=\sigma R\), solve
+\(a'=\sigma F(\sigma a,b(a))\) until \(a=C R\) for fixed \(C>k\).
+The drift is positive and continuous on a tail, so separation
+of variables gives a travel time at most
+\(\log C/\inf_{[R,CR]}(\sigma F/a)\to0\).
+For large \(R\) this time is below \(\tau\) and the prescribed
+delayed samples \(b(a(t))\) are all within \([-R,R]\).
+They can be embedded continuously in the first part of the initial
+history, with endpoint \(\sigma R\) and norm \(R\). The resulting
+zero-input solution contradicts \eqref{eq:E} at \(a=CR\).
+It follows that some \(\beta,L>0\) give
+\(\sigma F(\sigma a,b)\le La\) whenever \(a>0\), \(\abs b\le\beta a\).
+Indeed, the negation would give ratios tending to zero and
+normalized outward drift tending to infinity; local Lipschitzness
+excludes bounded amplitudes in such a sequence.
+
+The outward sequence in \eqref{eq:fast} has signed delayed ratio
+\(\sigma q\) with \(0<q\le1\); both amplitudes are positive after
+reflection. Set \(Q(a,b)=\sigma F(\sigma a,\sigma b)\) for positive
+amplitudes, and take \(K>\max(1,1/\beta)\).
+Curve selection and reparametrization by the unbounded positive
+delayed amplitude give \(a(b)/b\to 1/q<K\) and
+\(f_*(b):=Q(a(b),b)/a(b)\to\infty\).
+Define \(\ell(b)=\min(\sqrt b,\sqrt{f_*(b)})\) on a tail.
+It tends to infinity, is eventually nondecreasing, and
+\(f_*/\ell\to\infty\). For any fixed \(c>1\),
+\(\ell(cb)/\ell(b)\) has an extended limit. An infinite limit
+would imply \(\ell(cb)\ge c^2\ell(b)\) eventually, which
+contradicts \(\ell(b)\le\sqrt b\) by iteration. Consequently
+\(\ell(cb)\le D_c\ell(b)\) on a tail for some finite \(D_c\).
+
+Fix \(N>8c_2/(c_3\tau)\) and \(\kappa\in(0,1)\) with
+\(\kappa^N\ge1/2\). For fixed \(M_1>0\), on a sufficiently
+large tail let \(L_{M_1}(b)\) be the largest \(a\in[\kappa b,Kb]\)
+with \(Q(a,b)\ge M_1a\ell(b)\). The selected \(a(b)\) supplies
+nonemptiness. The endpoint \(Kb\) is excluded by the linear
+outward bound and \(\ell(b)\to\infty\).
+By continuity equality holds at \(L_{M_1}(b)\).
+The endpoint is definable, eventually \(C^1\), with
+\(L_{M_1}(b)/b\) tending to a limit in \([\kappa,K]\).
+Its derivative tends to the same limit. Thus on a tail
+\(0<L_{M_1}'\le K+1\). Above this boundary,
+\(Q(a,b)\le M_1 a\ell(b)\), also beyond \(Kb\) by the
+linear outward bound. Increasing \(M_1\) decreases the
+boundary on the common tail.
+
+If a positive delayed waveform \(b\) stays in this tail and
+\(b'\le D b\ell(b)\) a.e., choose \(M_1>(K+1)D/\kappa\).
+At \(a=L_{M_1}(b)\) the outward drift is greater than
+the boundary derivative a.e., by \(L_{M_1}(b)\ge\kappa b\).
+Thus the boundary is a subsolution for the current equation.
+Scalar comparison follows by applying Gr\"onwall to the positive
+part of boundary minus state, using local Lipschitzness in \(a\)
+on finite portions of the two curves. Above the boundary, since
+\(b\le a/\kappa\), the outgoing waveform satisfies
+\(a'\le M_1 D_{1/\kappa}\,a\ell(a)\) by monotonicity and the
+ratio estimate for \(\ell\). All tail thresholds used in this
+argument may be increased.
+
+Start with a positive reflected history \(a_0(s)\) on \([0,\tau]\),
+linear from \(R/(2K)\) to \(R\) over its first half and constant
+\(R\) in its second half. For large \(R\) it has
+\(a_0'\le a_0\ell(a_0)\).
+The first phase starts at \(R\ge L_{M_1}(a_0(0))\).
+Choose increasing fixed parameters \(M_j\) for successive phases
+using the outgoing derivative bound just proved. At the start
+of the next phase,
+\[
+ a_{j+1}(0)=a_j(\tau)\ge L_{M_j}(a_{j-1}(\tau))
+ =L_{M_j}(a_j(0))\ge L_{M_{j+1}}(a_j(0)).
+\]
+The comparisons apply for all finitely many phases by taking \(R\)
+large, since \(a_j\ge\kappa^jR/(2K)\).
+On the common second half \(a_j\ge\kappa^jR\ge R/2\),
+so \(\int_0^{N\tau}x^2\ge N\tau R^2/8\) with zero input and
+initial norm \(R\). This contradicts \eqref{eq:E}.

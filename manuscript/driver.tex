@@ -1,0 +1,69 @@
+% driver for the MCSS manuscript and its proof supplement.
+\subsection{Dissipation for arbitrary histories and both inputs}
+\label{sec:driver}
+
+Fix an arbitrary continuous initial history and a frozen input \(w\).
+The short solution satisfies \(z'=-z+p^2+h'(r)w_2\).
+For a sample at absolute time \(b\le t\), denote the shifted defect by
+\[
+ D_b(t)=\int_b^t e^{-(t-s)}p(s)^2\,ds-z(t)+e^{-(t-b)}z(b).
+\]
+For retained old samples \(b\in[t-1,0]\), its derivative in \(t\) is
+\(-D_b-h'(r)w_2\). On an active defect branch, \(D_b\ge\delta\), the
+estimate \(h'(r)\le1+2\abs r\) gives the uniform upper bound
+\begin{equation}\label{eq:defect-rate}
+ e(-\delta+\abs{w_2}+2\abs r\abs{w_2})
+ \le \frac{r^2}{32}+(4e+32e^2)w_2^2.
+\end{equation}
+The same bound applies to the positive part at its kink and to its zero
+branch. It follows by completing squares for
+\(-\delta+\abs{w_2}\le4w_2^2\) and the mixed term. In the other terms
+of an old branch, the variation is \(-p^2+k_\sigma'(p)\dot p\).
+The derivative \(k_\sigma'\) has the sign of \(p\),
+\(\abs{k_\sigma'}\le200L_S\abs p\), and can be nonzero only for
+\(\abs p<10\), where \(u=0\). As \(p\,d_z(p)\ge p^2\),
+\(k_\sigma'(p)\dot p\le p^2/2+20000L_S^2w_1^2\).
+These inequalities integrate from \(0\) to \(t\) for every retained sample
+with a uniform first-order upper bound, since the same continuous functions
+of the evolving current state bound the rates for every \(b\).
+Deletion of samples can only decrease the maximum.
+
+For newly entering samples \(0\le b\le t\),
+\(D_b(t)=-\int_b^t e^{-(t-s)}h'(r(s))w_2\,ds=O(t)\) uniformly.
+The buffer makes their positive-part corrections vanish for small \(t\).
+The rest of the \(b\)-sample has the uniform expansion
+\[
+ g_\sigma(p)+b\,g_\sigma'(p)\dot p(0)
+      +(t-b)\bigl(k_\sigma'(p)\dot p(0)-p^2\bigr)+o(t).
+\]
+Only branches with \(g_\sigma(p)=V(\phi)=p^2/2\) can contribute at
+first order. There \(g_\sigma'(p)=p\), and \eqref{eq:guard} gives
+\(p\dot p(0)\le-p^2/2+w_1^2/2\). Dividing by \(t\) bounds the two
+terms by a convex combination of the current and retained-branch bounds.
+Thus the upper derivative of \(V\) along the short solution is at most
+\(-p^2/2+r^2/32+20000L_S^2w_1^2+(4e+32e^2)w_2^2\).
+
+The identities \(2rh/h'\ge r^2\) and \(\abs{2r/h'}\le1\) give
+\((r^2)'\le-r^2/2+p^2+2w_2^2\). Old samples in the sliding maximum
+of \(r^2\) are constant in the absolute sample coordinate, and the new
+samples give upper derivative at most
+\(\max(0,(r^2)')\le p^2+2w_2^2\).
+Adding the two terms of \eqref{eq:W} and transferring from the short
+solution to the Driver extension as in Lemma~\ref{lem:integration} yields
+\begin{equation}\label{eq:explicit-D}
+ D^+W(\phi,F(\phi(0),\phi(-1))+w)
+ \le -\tfrac1{32}\abs{\phi(0)}^2+20000L_S^2\abs w^2 .
+\end{equation}
+Lemma~\ref{lem:integration} gives global solutions and bounded
+reachability on finite horizons. With \(w=0\), \eqref{eq:coercive} and
+\eqref{eq:explicit-D} give stability and square integrability. The
+energy and state-derivative bounds are uniform on each initial ball.
+For any desired history radius \(a>0\), a peak above \(a\) in the
+first half of a two-unit block makes that block contribute a fixed
+positive amount of energy by the derivative bound. Thus in a uniformly
+bounded number of disjoint blocks at least one full unit history has
+norm at most \(a\). Restarting the stability bound there gives
+uniform attraction on each initial ball.
+For sufficiently small histories, stability keeps \(\abs p<10\), so the
+excitation is zero and \((p^2+r^2)'\le-p^2-r^2\). This yields local
+exponential convergence, also in the history norm after one delay period.

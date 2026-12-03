@@ -1,0 +1,56 @@
+% Online Resource 1 for the MCSS manuscript on pointwise dissipation with a delay.
+\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
+\input{preamble}
+\begin{document}
+\title[Online Resource 1]{Online Resource 1 for Pointwise dissipation in
+single-delay systems and the sharp state-dimension threshold}
+\InputIfFileExists{authors.tex}{}{}
+\abstract{Proof supplement for Mathematics of Control, Signals, and
+Systems. It gives the full scalar obstruction proof, including the
+simultaneous construction of compatible delay phases, a worked scalar
+contraction example, and quantitative two-state inductions.}
+\maketitle
+\hypersetup{pdftitle={Online Resource 1: proof supplement for pointwise dissipation in single-delay systems}}
+
+\input{setting}
+
+\section{Excluded scalar drift configurations}\label{sec:obstruction}
+
+Assume the scalar hypotheses of the main article and \eqref{eq:E}.
+Normalize the additive input to \(v=Bw\). Each scalar \(v\) is
+realized by \(w=B^\mathsf T v/\abs B^2\), so the restarted bound
+holds with input coefficient \(c_4/\abs B^2\). Denote this
+finite coefficient by \(c_4\) in this section. We use definable
+choice, curve selection, one-variable monotonicity, eventual
+\(C^1\) regularity and uniform finiteness of definable families
+\cite[Chs.~3, 6--7]{vdd1998}.
+
+Fix \(A_+,A_-\ge0\), with at least one positive entry.
+A sign \(\sigma\in\{-1,1\}\) is active if \(A_\sigma>0\).
+When both signs are active, \eqref{eq:E} excludes the existence,
+on every active sign, of two sequences with
+\begin{equation}\label{eq:fast}
+ r\to\infty,\qquad b/r\to q_\sigma^\pm\in
+ J_\sigma=[-A_-/A_\sigma,A_+/A_\sigma],\qquad
+ \sigma F(\sigma r,b)/r\longrightarrow\pm\infty .
+\end{equation}
+With a sole active sign, the positive-divergence sequence alone
+is excluded. Here \(r\) is the current magnitude and \(b\) the
+signed delayed value. The proofs below start directly from these
+sequences. The only subsequent solution assumptions are uniqueness
+and the restarted inequality.
+
+\input{scalar-geometry}
+\input{scalar-horizons}
+
+\section{Explicit two-state witnesses}\label{sec:example-proof}
+\input{model}
+\input{witnesses}
+
+\appendix
+\input{parameters}
+
+\clearpage
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\bibliography{references}
+\end{document}

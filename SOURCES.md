@@ -11,6 +11,6 @@ $$
 
 > Then the system (17) is GES.
 
-Definition 5 specifies the Driver derivative. Theorem 4 relates it to the derivative along actual solutions. The candidate here is an autonomous scalar RFDE with a history maximum and integral. See [the construction](COUNTEREXAMPLE.md).
+Definition 5 specifies the Driver derivative. Theorem 4 relates it to the derivative along actual solutions. The candidate here is an autonomous scalar RFDE with a history maximum and integral. See [the construction](https://github.com/LostPatrol/time-delay-ges-counterexample/blob/v0.1.0/COUNTEREXAMPLE.md).
 
 A related positive result uses additional growth conditions on the history map. [Growth conditions for GES and exp-ISS](https://doi.org/10.1016/j.sysconle.2023.105570)

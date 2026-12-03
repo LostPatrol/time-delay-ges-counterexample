@@ -1,0 +1,118 @@
+% witnesses for the MCSS manuscript and its proof supplement.
+\subsection{Unforced pulses defeat uniform exponential decay}
+\label{sec:unforced}
+
+For an integer \(N\ge1\), take
+\(R=10^6(N+1)^3 3^{N+1}\), \(d=1/R\), \(L=R/(16(N+1))\).
+On the initial interval take \(p=R\) for the first \((N+1)d\),
+linearly drop to \(100\) over the next \(d\), and stay at \(100\).
+On the same interval initialize \(z(-1)=R^2/4\), solve \(z'=-z+p^2\)
+and set \(r=h^{-1}(z)\). Then \(\norm{\phi}_\infty\le\sqrt2 R\)
+because \(r^2\le z\le R^2\) initially. On \([0,N]\) the solution has
+\(z\ge e^{-(N+1)}R^2/4>30\). Consequently \(G=1\), with \(d_z(p)=p\)
+for \(\abs p\le100\) and \(d_z(p)=f(p)\) for \(\abs p\ge200\).
+The state \(p\) stays nonnegative by uniqueness at \(p=0\).
+Whenever \(p\ge\max(\abs P,\sqrt{2C})\) and \(P\ge0\),
+both \(A_\sigma\le0\). This follows for the positive sample sign from
+\(k_+(p)=k_+(P)=0\), and for the negative sign from
+\(\widetilde g_-(P)=0\) and \(k_-\le C\). Stepwise comparison gives
+\(p\le R\). Filter compatibility gives
+\(J=\int_{t-1}^t e^{-(t-s)}p(s)^2\,ds\).
+
+For \(j=0,\dots,N-1\) the high-amplitude slot is contained in
+\([j,j+(N+3+j)d]\). Indeed, after \(j+(N+2+j)d\) the delayed
+amplitude is at most \(L\), by the initial slot and then the preceding
+step. At \(p\ge L\) the guard is off and \(\dot p\le-4p^3\).
+Thus reaching \(L\) takes at most \(1/(8L^2)\le d\), and no upward
+crossing follows on that step. Counting all slots and the background gives
+\begin{equation}\label{eq:unforced-budget}
+ \frac{1}{R^2}\int_{-1}^{N}p(s)^2\,ds
+ \le \frac{4(N+1)^2}{R}+\frac{1}{256(N+1)},\qquad
+ e\int_{-1}^{N}p(s)^2\,ds<\frac{R^2}{8N}.
+\end{equation}
+
+Set \(b_{-1}=1\) and \(b_j=\sqrt{1-(j+1)/(2N)}\).
+We prove \(p(t)\ge b_jR\) for
+\(j+(j+1)d\le t\le j+(N+1)d\).
+The delayed plateau \(P\ge b_{j-1}R\) is available on
+\([j+jd,j+(N+1)d]\), directly from the initial history if \(j=0\).
+During that window \(p>11\), since the previous plateau attains at
+least \(100\) less than two time units earlier (or \(p(0)=100\))
+and \(\dot p\ge-p\) when \(0\le p\le100\). Thus \(u=1\).
+As long as \(p\le b_jR\), \eqref{eq:unforced-budget} gives
+\[
+ A_+\ge R^2/(8N)-3e\delta/2>1,\qquad
+ \dot p\ge K(R/2)^7-HR^5\ge R^2 ,
+\]
+where \(H\) bounds \(f(p)/p^5\) for \(p\ge1\) and \(H=33\) in the
+smooth construction. The level is reached
+within \(d\) and the sign of the derivative at the boundary keeps the
+solution above it for the rest of the window. At
+\(t_N=N-1+(N+1)d\) the ratio \(\abs{x(t_N)}/\norm{\phi}_\infty\)
+is at least \(1/2\). The times tend to infinity while the vector field is
+fixed, precluding global exponential stability.
+
+\subsection{A bounded input from zero history}\label{sec:forced}
+
+Throughout the construction \(w_2=0\). Then \(z\ge0\) and
+\(J\le z\) by compatibility with the zero history. All input
+switches specified by hitting times are defined recursively using the
+unique solutions. The resulting time signal is used as an ordinary
+measurable input.
+
+\paragraph{Seed.}
+Set \(\epsilon_0=10^{-3}\) and prescribe
+\(p(t)=10t/\epsilon_0\) until \(\epsilon_0\). The excitation is off,
+\(z\le0.1\), and the exact input is \(10/\epsilon_0+f(p)<U\).
+Then use \(w_1=U\). Until the first hit of \(100\) during a trial of
+length \(d_*=10^{-6}\), the bounds \(10\le p\le100\),
+\(P=0\), \(z\le0.11\) apply. The lower boundary points inward.
+Using \(\sigma=-1\) gives \(A_\sigma>1\), so \(\Gamma=G=1\).
+The slope exceeds \(10^6\) from \(10\) to \(10+1/K_0\) and
+\(400/d_*\) after saturation of \(u\). The first displacement takes
+less than \(d_*/4\), so the trial hits \(M_0=100\). Write \(t_0\)
+for the hit, with \(z(t_0)<6\).
+
+\paragraph{Reset and sign change.}
+Suppose \(p(t_n)=s_n M_n\), \(s_n=\pm1\), \(M_n\ge100\), and
+\(z(t_n)\le6\). Apply \(w_1=-s_n U\) until \(y=s_n p\) first
+hits \(0\). If \(z=11\) occurred before that reset, from the last
+hit of \(10\) to the first hit of \(11\), \(G=0\),
+\(d_z=f\), and \(y'=-f(y)-U\). The filter on this interval gives
+\(z\le10+\int_0^\infty y^2/f(y)\,dy<11\), a contradiction.
+As long as \(y\ge10\) the filter would give \(z\ge100(1-e^{-1/5})>11\)
+after \(1/5\) time units. Thus \(y\) reaches \(10\) earlier, and the
+excitation vanishes from \(10\) down to \(0\), which takes at most
+\(10/U\). With \(w_1=0\) hold \(p=0\) until
+\(t_n+1-\epsilon_0\). The hold lasts more than \(0.7\) and
+\(z<11e^{-0.7}<5.5\) at its end. Prescribe the signed ramp to
+\(-s_n10\) over the last \(\epsilon_0\) before \(t_n+1\). As in
+the seed, its exact input has magnitude below \(U\) and \(z<5.6\).
+
+\paragraph{Reproduction.}
+Set \(M=M_n=\sqrt{10000+2n}\), \(M_+=\sqrt{M^2+2}\),
+\(D_0=128\) for the smooth model, and \(\Delta=1/(D_0M^6)\).
+On \([t_n,t_n+\Delta]\) the signed previous peak stays above
+\(M-1/M\). Any downward traversal of \([M-1/M,M]\) has
+\(y'\ge-f(M)-U\ge-(H+U/100^5)M^5\), since the excitation is outward.
+Its duration exceeds \(\Delta\) by the choice of \(D_0\). The
+argument uses the last crossing of \(M\) and therefore allows overshoot.
+In the response window \([t_n+1,t_n+1+\Delta]\), the delayed \(P\)
+has sign \(s_n\), \(\abs P\ge M/2\), and \(P^2/2\ge M^2/2-1\).
+
+Apply \(w_1=-s_n U\) from \(t_n+1\) until the first hit of
+\(y=-s_np=M_+\). Before a hit within the window, \(10\le y\le M_+\)
+and \(z\le5.6+(M^2+2)\Delta<6\). With \(\sigma=s_n\),
+\(k_\sigma(P)=0\), \(k_\sigma(p)=C\), and
+\(A_\sigma\ge C-2-e(z+3\delta/2)>1\).
+Therefore \(\Gamma=G=1\). The state \(y\) reaches
+\(10+64/(K_0M^6)\) within \(\Delta/4\) because below this level
+\(y'\ge U-H11^5\ge1\). It stays above that sufficient saturation
+level by the same boundary inequality. Thereafter
+\(y'\ge K(M/2)^7-H(2M)^5\ge4D_0M^7\).
+The remaining \(3\Delta/4\) suffices for an increase of \(3M\),
+forcing the hit. The hit time
+\(t_{n+1}\in(t_n+1,t_n+1+\Delta]\) has \(z<6\).
+Since consecutive peaks are at least one time unit apart and
+\(\Delta<1\), the construction defines one bounded input for all time,
+with \(t_n=O(n+1)\) and \(\abs{p(t_n)}\to\infty\).

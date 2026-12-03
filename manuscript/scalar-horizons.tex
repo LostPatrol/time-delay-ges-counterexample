@@ -1,0 +1,167 @@
+% Scalar contraction horizons and a reproducible polynomial example.
+\section{Scalar contraction horizons}\label{sec:scalar-horizons}
+
+\subsection{A polynomial drift with fixed input tolerance}
+Consider delay one, \(B=1\), and \(F(x,y)=-x-x^3+y/2\). For
+\(V(\phi)=\phi(0)^2/2+\frac14\int_{-1}^0\phi(s)^2\,ds\),
+the Driver derivative at current and delayed values \(x,y\) is
+\[
+ D^+V=-x^2/2-x^4-(y-x)^2/4+xw\le -x^2/4+w^2 .
+\]
+The formula for the moving integral uses the endpoint values of a
+continuous history. Thus \((c_1,c_2,c_3,c_4)=(1/2,3/4,1/4,1)\)
+satisfies \eqref{eq:D}. Throughout this section the input tolerance
+is \(\varepsilon=1/64\): every listed horizon is for arbitrary
+continuous histories and \(\int_0^T w^2\le\|\phi\|_\infty^2/4096\),
+with target \(\|x_T\|_\infty\le\|\phi\|_\infty/2\).
+
+\subsection{A fixed-length low-energy block}
+The earlier dyadic calculation used \(\eta=1/32\), \(L=32\),
+\(m=2\sqrt{c_2/c_1}=\sqrt6\), and \(S_0=(c_2+c_1/64)/c_3=97/32\).
+It used \(J=1+\lfloor 2m/\eta\rfloor\),
+\(e_0=\min(\eta^2\tau/4,\eta^3/(4L))\), and
+\(T=2\tau+(1+\lfloor S_0/e_0\rfloor)(4J+4)\tau\).
+
+For the same face parameters, put \(\beta=|B|\varepsilon\) and take
+the largest \(h\le\tau/2\) satisfying \(Lh+\beta\sqrt h\le\eta\).
+For \(L>0\) this equals
+\[
+ h=\min\!\left\{\tau/2,
+      \left(\frac{2\eta}{\beta+\sqrt{\beta^2+4L\eta}}\right)^2\right\}.
+\]
+Set \(e_h=9\eta^2 h\). If a block has normalized state energy below
+\(e_h\) and the selected inner maximum is \(A_\sigma\ge4\eta\),
+it must have a value at most \(A_\sigma-\eta\) within \(h\) on
+each side of the peak. Otherwise the amplitude on one side is at
+least \(3\eta\) for time \(h\). Take the directed crossing between
+\(A_\sigma-\eta\) and \(A_\sigma\). Its length \(\ell\) is strictly
+below \(h\) since the amplitude along it is at least \(3\eta\).
+The integrated displacement is at most
+\(L\ell+\beta\sqrt{\ell}<\eta\), a contradiction.
+
+For each nested pair it suffices to leave \(\tau+h\) at the left
+and \(h\) at the right. If the peak is at \(t\), both the crossing
+and its delayed samples then belong to the outer interval.
+Take \(J\) such deletions. Since the sum of the two positive signed
+maxima decreases by at most \(2m\), at least one deletion decreases
+each maximum by at most \(\eta\). The innermost interval only needs
+length \(\tau\). Partitioning \([\tau,T-\tau]\) now gives
+\begin{equation}\label{eq:example-fixed-block}
+ T=2\tau+(1+\lfloor S_0/e_h\rfloor)\bigl[\tau+J(\tau+2h)\bigr].
+\end{equation}
+This and any larger horizon suffice by taking the same number of
+blocks before \(T-\tau\). Keeping \((4J+4)\tau\) for the block length
+isolates the saving from the crossing estimate. The refined amplitude
+cap and energy bound can also be entered in \eqref{eq:example-fixed-block}.
+
+\subsection{Evaluating the signed-rectangle test}
+For this example the amplitude cap \(m_*=49/40\) and restart level
+\(a=2039/5000\) satisfy the bounds of the main theorem. If contraction
+fails, the state energy up to the violating sample is below
+\(S=3073/1024-1/2=2561/1024\). For each rectangle \(A\), take an
+outward face with \(A_\sigma=\max(A_+,A_-)\). For the current band
+and delayed margins of the main theorem,
+\[
+ \sigma F(\sigma Rr,Rb)/R
+ =-r-R^2r^3+\sigma b/2\le \rho+d/2-A_\sigma/2 .
+\]
+This verifies the old dyadic parameters
+\((d,\rho,\alpha,L)=(1/32,1/32,1/8,32)\) on the revised domain.
+The separated parameters
+\[
+ d=629/10000,\qquad \rho=813/10000,\qquad
+ \alpha=a-d=3449/10000,\qquad L=0
+\]
+also pass, since \(2\rho+d\le\alpha\). They give \(J=27\) and
+\(N=1\), the latter from
+\(\beta^2S<[\rho(\alpha-\rho/2)]^2\).
+The resulting horizon is \(29+S/(\alpha-\rho)^2\).
+The test holds for every \(R>0\), and includes either initial sign.
+
+\subsection{A sequence of symmetric inward drift bounds}
+A further bound can be computed when signed drift estimates hold
+on specific bands. Let \(m_0\) bound the normalized state through
+the times under consideration, including the initial history. Take
+\(m_0>m_1>\cdots>m_p=1/2\), levels \(0<b_j<m_j\), and \(v_j>0\).
+For each \(j\), check that
+\begin{equation}\label{eq:example-signed-speed}
+ \sigma F(\sigma Rr,Rb)\le -v_jR,\qquad
+ 4v_j(m_j-b_j)>\beta^2.
+\end{equation}
+The drift bound must hold for \(R>0\), \(\sigma=\pm1\),
+\(b_j\le r\le m_{j-1}\), and \(|b|\le m_{j-1}\). Write
+\[
+ A_*=\sum_{j=1}^p\frac{m_{j-1}-b_j}{v_j},\qquad
+ g=\frac{\beta}{\min_j v_j},\qquad
+ H=\left(\frac{g+\sqrt{g^2+4A_*}}2\right)^2 .
+\]
+Then any \(T\ge p\tau+H\) suffices for half-contraction at the same tolerance.
+
+To prove this, start the first stage at zero. For subsequent stages
+start one delay after the previous level \(b_{j-1}\) was reached
+by \(|x|/R\). On the waiting interval of stage \(j\), the prior
+bound \(m_{j-1}\) applies to the delayed samples. After \(|x|/R\)
+first reaches \(b_j\) or lower, it cannot reach \(m_j\) again
+while the prior bound is available. An upward crossing of length
+\(\ell\) would imply
+\(m_j-b_j+v_j\ell\le\beta\sqrt\ell\), incompatible with
+\eqref{eq:example-signed-speed} by the arithmetic--geometric
+mean inequality. By induction each new bound persists through the
+rest of the horizon. If a stage starts above \(b_j\), then any
+waiting strip of length \(\ell_j\), complete or partial, obeys
+\[
+ v_j\ell_j\le m_{j-1}-b_j+|B|\int_{\text{strip }j}|w(s)|/R\,ds .
+\]
+The inequality is strict for an incomplete strip. Strips are
+disjoint, so their total length \(Y\) satisfies \(Y\le A_*+g\sqrt Y\).
+A delay gap before the final stage ends by \(H+(p-1)\tau\).
+If any stage were still waiting at \(T-\tau\), the total wait
+would be at least \(H\) after at most \(p-1\) delays, contradicting
+the strict version of the estimate. A stage that starts at or
+below \(b_j\) requires zero waiting time. The last bound therefore
+holds throughout \([T-\tau,T]\).
+
+For the polynomial example choose \(m_0=49/40\), \(m_1=3/4\),
+\(m_2=1/2\), \(b_1=1499/2000\), and \(b_2=999/2000\).
+The caps and rates
+\(v_j=b_j+b_j^3-m_{j-1}/2>0\) verify
+\eqref{eq:example-signed-speed}, including its input margin.
+This gives \(2+H<1973/500=3.946\).
+
+\subsection{Exponential comparison for the polynomial example}
+Put \(R=\|\phi\|_\infty\) and \(\lambda=3/10\).
+The absolute state satisfies
+\((|x|)'\le-|x|+|x(t-1)|/2+|w|\) a.e.
+Let \(z(t)=R e^{-\lambda t}\) on the history and
+\(z(t)=R e^{-\lambda t}+\int_0^t e^{-\lambda(t-s)}|w(s)|\,ds\)
+for \(t\ge0\). Then \(z(t-1)\le e^\lambda z(t)\) and
+\(\lambda+e^\lambda/2<1\). This makes \(z\) a supersolution,
+so ordinary scalar comparison on the successive delay intervals
+gives \(|x(t)|\le z(t)\). For \(5/2\le t\le 7/2\), Cauchy--Schwarz
+bounds \(z(t)/R\) by \(e^{-3/4}+\varepsilon/\sqrt{3/5}<1/2\).
+For example, the third-order exponential sum gives
+\(e^{-3/4}\le128/269\) and \(\varepsilon/\sqrt{3/5}\le1/48\).
+Thus \(T=7/2\) also meets the history target. Table~\ref{tab:scalar-horizons}
+collects the horizons at the common tolerance.
+
+\begin{table}[htbp]
+ \caption{Certified half-contraction horizons for the polynomial
+ example at \(\varepsilon=1/64\). The bounds in rows three to six
+ are rounded upward. Each factor compares the preceding horizon
+ with the current one.}\label{tab:scalar-horizons}
+ \centering
+ \begin{tabular}{@{}lrr@{}}
+ \hline
+ Estimate & Horizon \(T\) & Factor\\
+ \hline
+ Original dyadic certificate & \(8{,}035{,}238{,}522\) & ---\\
+ Band amplitude and crossing time & \(226{,}716{,}098\) & \(35.44\)\\
+ Asymmetric nesting margins & \(56{,}787{,}321.20\) & \(3.99\)\\
+ State cap and terminal energy & \(23{,}722{,}881.86\) & \(2.39\)\\
+ Shared energy, original face data & \(17{,}983{,}437.56\) & \(1.32\)\\
+ Separated face parameters & \(64.9931\) & \(2.77\cdot 10^5\)\\
+ Two symmetric drift bounds & \(3.946\) & \(16.47\)\\
+ Exponential comparison & \(3.5\) & \(1.13\)\\
+ \hline
+ \end{tabular}
+\end{table}

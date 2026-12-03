@@ -1,0 +1,80 @@
+% setting for the MCSS manuscript and its proof supplement.
+\section{Setting and energy inequality}\label{sec:setting}
+
+For \(\tau>0\), let \(X=C([-\tau,0],\mathbb R^n)\) with the Euclidean
+supremum norm, and write \(x_t(s)=x(t+s)\) for \(s\in[-\tau,0]\).
+Consider
+\begin{equation}\label{eq:system}
+ \dot x(t)=F(x(t),x(t-\tau))+Bw(t),\qquad x_0=\phi\in X .
+\end{equation}
+The drift \(F\) is locally Lipschitz, \(F(0,0)=0\), and \(B\) is a
+constant nonzero matrix. Inputs for the energy estimate are in
+\(L^2_{\mathrm{loc}}\), and ISS concerns essentially bounded
+measurable inputs. Solutions are absolutely continuous for positive
+times. For \(v\in\mathbb R^n\) and \(0<h<\tau\), the Driver extension
+\(\phi^{h,v}\) equals \(\phi(s+h)\) for \(s<-h\) and
+\(\phi(0)+(s+h)v\) otherwise. The Driver upper
+derivative \(D^+V(\phi,v)\) is
+\(\limsup_{h\downarrow0}(V(\phi^{h,v})-V(\phi))/h\)
+\cite[Definition~5]{survey2023}.
+We assume \(V:X\to[0,\infty)\) is Lipschitz on bounded sets and
+for some \(c_1,c_2,c_3>0\), \(c_4\ge0\),
+\begin{equation}\tag{D}\label{eq:D}
+\begin{aligned}
+ c_1\abs{\phi(0)}^2&\le V(\phi)\le c_2\norm{\phi}_\infty^2,\\
+ D^+V\bigl(\phi,F(\phi(0),\phi(-\tau))+Bv\bigr)
+ &\le -c_3\abs{\phi(0)}^2+c_4\abs v^2
+ \qquad(\phi\in X,\ v\in\mathbb R^m).
+\end{aligned}
+\end{equation}
+Here a quadratic storage bound refers to the displayed inequalities
+on \(V\). The exponential estimates below use the history norm.
+GES means uniform linear exponential decay with zero input, and ISS
+means an upper bound of class \(\mathcal{KL}\) on the decaying initial
+term plus a class-\(\mathcal K\) function of the input supremum.
+The induced \(L^q\) gain is the supremum of
+\(\norm{x}_{L^q}/\norm{w}_{L^q}\) over nonzero inputs from zero history.
+
+\begin{lemma}[Integration and continuation]\label{lem:integration}
+Under \eqref{eq:D}, solutions of \eqref{eq:system} are unique and
+global, with bounded reachability on finite horizons for histories
+of bounded norm and inputs of bounded energy. In particular, for
+\(0\le s\le t\),
+\begin{equation}\tag{E}\label{eq:E}
+ c_1\abs{x(t)}^2+c_3\int_s^t\abs{x(u)}^2\,du
+ \le c_2\norm{x_s}_\infty^2+c_4\int_s^t\abs{w(u)}^2\,du .
+\end{equation}
+The integrated inequality holds also with \(V(x_t)\) in place of
+\(c_1\abs{x(t)}^2\) and \(V(x_s)\) in place of \(c_2\norm{x_s}_\infty^2\).
+\end{lemma}
+
+\begin{proof}
+The method of steps gives the local solutions and uniqueness
+by solving a nonautonomous ordinary differential equation on each delay interval.
+For a frozen input on a short right interval,
+the integral equation and continuity of the drift along the solution
+give an \(o(h)\) difference in history supremum norm from the
+Driver extension. Only the newly entering samples require this
+estimate. Bounded-set Lipschitz continuity of \(V\) then identifies
+the two upper difference quotients. For a piecewise constant
+input, Dini comparison on each constant interval for
+\(V(x_t)+\int_0^t(c_3\abs{x(u)}^2-c_4\abs{w(u)}^2)\,du\)
+and continuity at switches give the integrated inequality.
+It bounds \(x\) on each finite horizon, and continuation by the
+method of steps excludes finite escape.
+
+For general \(L^2\) inputs on that horizon, approximate in \(L^2\)
+by piecewise constant inputs from the same history. The integrated
+bound places all approximate trajectories in a common compact
+state ball. The difference between any two solutions is bounded
+by a constant times the \(L^1\) difference of the inputs, by
+the local Lipschitz estimate on that ball and Gr\"onwall applied
+to the running supremum. The uniform limit solves the integral
+equation and satisfies the integrated inequality by continuity.
+Applying this argument on each finite horizon gives the result. The
+resulting bounded reachability estimate is relevant in the continuous
+history space, where forward completeness alone can fail to give bounded
+reachability \cite{mancilla2024}. A different conclusion holds in the
+space of essentially bounded histories with a separate current state
+\cite{brivadis2024}.
+\end{proof}

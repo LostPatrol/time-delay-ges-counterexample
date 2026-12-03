@@ -1,0 +1,157 @@
+% Research-paper manuscript for Mathematics of Control, Signals, and Systems.
+\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
+\input{preamble}
+\begin{document}
+
+\title[Pointwise dissipation in single-delay systems]{Pointwise dissipation in
+single-delay systems and the sharp state-dimension threshold}
+\InputIfFileExists{authors.tex}{}{}
+
+\abstract{We study pointwise quadratic Lyapunov--Krasovskii dissipation for
+nonlinear systems with one fixed discrete delay and constant additive input.
+In dimension one, a restarted energy inequality implies exponential
+input-energy memory for drifts definable in an o-minimal expansion of the
+real field. A first-order test on the drift gives a finite contraction
+horizon and explicit memory constants. For semialgebraic drifts with
+algebraic data the test yields a terminating procedure by real quantifier
+elimination. In dimension two, we construct a smooth full-rank system with
+an explicit storage coercive in the history norm. Its unforced dynamics
+are globally asymptotically stable but fail global exponential stability,
+and one bounded input produces unbounded peaks from zero history. The
+same system has finite square-integrable gain and infinite induced
+\(L^q\) gain for every \(q>2\) on one sequence of smooth compactly supported
+inputs. The squared record of the excitation coordinate has a sharp
+linear growth rate over bounded inputs. Together with semialgebraic
+variants, these results identify the least instantaneous state dimension
+for the stability and gain failures under the common dissipation condition.}
+
+\keywords{Retarded systems, Pointwise dissipation, Input-to-state stability,
+O-minimality, Induced gain}
+\maketitle
+\hypersetup{pdftitle={Pointwise dissipation in single-delay systems and the sharp state-dimension threshold}}
+
+\section{Introduction}\label{sec:intro}
+
+A pointwise Lyapunov--Krasovskii inequality measures storage decay
+through the current state. In retarded systems it underlies global
+asymptotic stability and integral input-to-state stability
+\cite{survey2023,iiss2022}. Exponential stability and
+input-to-state stability (ISS) require additional mechanisms in
+known positive results. These include one-sided radial growth
+\cite{growth2023}, a bound on the increase of a state function
+relative to its dissipation \cite{lokoGrowth2024}, and a uniform
+global stability condition verified with the same functional
+\cite{mironchenkoCDC2024}. Razumikhin and Halanay conditions also
+yield coercive functionals with history-dependent dissipation
+\cite{loko2024}. Recent work on output stability studies how
+pointwise decay combines with boundedness and output assumptions
+\cite{gallolu2026}.
+
+General history-space counterexamples expose the distinction among
+these properties. The preprint of De Iuliis and Pepe
+(arXiv:2609.22491v1) uses a historical maximum in the drift and
+an input-dependent excitation. Its unforced dynamics are globally
+exponentially stable, while bounded inputs produce unbounded peaks
+from a prescribed nonzero history. The November 2026 ROBUSTA working
+report by Mironchenko, Wirth, Chaillet and Brivadis uses moving
+history integrals and nonadditive flux inputs for the ISS
+counterexamples in Sections 8--9. Its Theorem 12.1 gives a scalar
+autonomous counterexample to global exponential stability with a
+full-history drift. These constructions address conjectures in
+\cite{survey2023} at the level of general retarded equations.
+
+We consider a drift that sees only the present state and one delayed
+sample and that is forced through a constant additive matrix. In
+dimension one, definability excludes simultaneous fast crossings at the
+active signed amplitude extrema. This exclusion gives a finite static test
+whose verified values determine an exponential energy-memory estimate.
+In dimension two, a filter and a bounded excitation guard give a
+constructive obstruction. The guard bounds the growth of the squared
+peak per delay interval. The second input channel can bring that rate
+arbitrarily close to the guard bound. The same model yields the
+separation between square-integrable and higher induced gains, so the
+dimension result and the quantitative peak result use the same
+dissipation assumptions.
+
+\input{setting}
+\input{scalar}
+
+\section{A two-state example with full-rank additive input}
+\label{sec:two-state}
+
+\begin{theorem}[Counterexample and gain separation]\label{thm:two-state}
+For delay one and \(B=I_2\), a \(C^\infty\) drift definable in the real
+exponential field has growth at most \(C_F(1+\abs{x}+\abs{y})^7\).
+It admits a storage satisfying \eqref{eq:D} and
+\(W(\phi)\ge c_{\rm H}\norm{\phi}_\infty^2\) for some \(c_{\rm H}>0\).
+The unforced dynamics are globally asymptotically stable and locally
+exponentially stable but fail global exponential stability. One
+bounded measurable input gives unbounded peaks from the zero history.
+The induced \(L^2\) gain and the \(L^2\)-to-history-peak gain are finite.
+One sequence of smooth compactly supported inputs, with a common
+amplitude bound, has divergent \(L^q\) gain ratios for every
+\(q\in(2,\infty]\). For each finite \(k\ge1\) and each prescribed
+\(q\in(2,\infty]\), a \(C^k\) semialgebraic variant realizes the same
+stability properties and the stated \(L^2\) versus \(L^q\) distinction.
+\end{theorem}
+
+\input{model}
+\input{driver}
+
+\subsection{Unforced and forced peak sequences}
+For zero input, choose histories with nonnegative \(p\), a short
+initial high plateau and a compatible filter initially above the
+excitation transition band. The filter stays high through all
+prescribed delay periods. A bound on the width of each high pulse
+keeps the guard open during the next delayed pulse, which reproduces
+a height of at least \(R/\sqrt 2\) after \(N-1\) delays from a history
+of norm at most \(\sqrt{2}R\), for arbitrary \(N\). This gives failure
+of global exponential stability. For the forced witness, a bounded
+first-channel input alternates between a reset, a zero hold and a
+sign change. It starts from zero history and creates peaks of squared
+height \(10000+2n\) at times \(t_n=O(n+1)\). The filter shuts down
+excitation during each reset and the arriving delayed peak opens the
+guard after the sign change. Online Resource~1 gives the two
+inductions, the uniform margins for the fixed model, and the
+semialgebraic variants.
+
+\input{gains}
+\input{peak}
+\input{dimension}
+
+\section{Conclusion}
+The finite scalar certificate concerns a signed face of every
+normalized amplitude rectangle and gives an exponential memory bound
+from the restarted energy inequality. Charging the discarded intervals
+to one state-energy budget gives a finite contraction horizon at a
+prescribed input tolerance. In dimension two the guard and
+filter allow a linear squared-record growth law under bounded
+forcing while retaining square-integrable disturbance attenuation.
+The explicit slope identifies the contribution of the guard offset
+and the role of the second channel in approaching the bound.
+
+\backmatter
+\bmhead{Supplementary information}
+Online Resource~1 provides the proof excluding scalar fast-drift
+configurations, the common-platform construction, a worked scalar
+horizon comparison, the unforced and forced two-state inductions,
+and the semialgebraic parameter estimates.
+
+\section*{Statements and declarations}
+\bmhead{Data and code availability}
+The study is analytic. The accompanying reproducibility materials
+provide the source files, exact arithmetic checks and Lean verification
+sources. The machine-checking scope is stated in the verification note.
+
+\input{verification-note}
+
+\bmhead{Funding and competing interests}
+Author declarations are to be supplied at submission.
+
+\bmhead{Use of generative AI}
+OpenAI Codex assisted with proof exploration, derivation checks,
+manuscript preparation, and development of the verification materials.
+
+\setlength{\bibsep}{3pt plus 1pt minus 1pt}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,59 @@
+% dimension for the MCSS manuscript and its proof supplement.
+\section{Sharp dimension and gain boundary}\label{sec:dimension}
+
+\begin{corollary}[Least instantaneous dimension]\label{cor:dimension}
+Fix \(\tau>0\) and an o-minimal expansion of the ordered real field.
+Among locally Lipschitz definable drifts of the form \eqref{eq:system}
+satisfying \eqref{eq:D}, the least instantaneous dimension for failure
+of GES, failure of ISS, or both is two. For every specified
+\(2<q\le\infty\), the least dimension for infinite induced \(L^q\)
+gain together with finite \(L^2\) gain is also two. These assertions
+hold in the semialgebraic \(C^k\) class for every finite \(k\ge1\).
+In the \(C^\infty\) class definable in \(\mathbb R_{\exp}\), two
+is likewise least and one system realizes all the gain failures
+simultaneously.
+\end{corollary}
+
+\begin{proof}
+In dimension one, \eqref{eq:memory} gives GES and a linear
+exponential ISS estimate by taking square roots. At zero history,
+Young's convolution inequality for the kernel \(G e^{-\mu t}\)
+and \(\abs w^2\) in \(L^{q/2}\) gives a gain at most
+\(\sqrt{G/\mu}\) from \(w\) to the history supremum output
+for every \(2\le q\le\infty\). This also bounds the current-state
+gain. The examples in Theorem~\ref{thm:two-state} realize the
+failures, since every expansion in the statement contains the
+semialgebraic functions. For general \(\tau\), set
+\(F_\tau=F/\tau\) and retain \(B=I_2\).
+The time change \(t\mapsto t/\tau\) and history rescaling
+carry the delay-one example to delay \(\tau\), with \(c_3\)
+replaced by \(c_3/\tau\) and \(c_4\) by \(\tau c_4\).
+The stability and gain distinctions persist under this scaling.
+\end{proof}
+
+The examples apply to Conjectures~3 and~4 of \cite{survey2023}
+through \eqref{eq:D}. They also satisfy the premises of
+Conjectures~5 and~6. The latter follows by dropping the terminal
+term in \eqref{eq:E}. For the former, on an initial ball of
+radius \(r\) the same inequality bounds the time-average of
+\(\abs{x}^2\) on \([0,T]\) by
+\(c_2r^2/(c_3T)+(c_4/c_3)\norm w_{L^\infty}^2\).
+This gives the required pointwise visit with uniform time when
+combined with zero-input global asymptotic stability.
+
+The constructed vector field has both fast inward and outward
+motion. To compare with the sufficient conditions in
+\cite[Eqs.~(10) and~(13)]{growth2023}, consider zero input
+and histories with current point \((p,0)\), \(p\to\infty\),
+and delayed point \((0,0)\) or \((2p,0)\).
+Choose these histories with norm at most \(2p\).
+For every positive definite matrix defining the radial pairing,
+the filter contributes at most \(O(p^3)\) to the pairing.
+In the first history the guard is disabled and the drift gives
+a negative term bounded above by \(-c p^4\) for some \(c>0\).
+In the second history the excitation is saturated and gives a
+positive term of order \(p^8\). Both growth conditions therefore
+fail. The storage bounds the history supremum by total square energy.
+Under a bounded amplitude over increasing time horizons the guard
+instead imposes the time bound \eqref{eq:peak-upper}, and
+Theorem~\ref{thm:sharp-peak} identifies its optimal asymptotic slope.

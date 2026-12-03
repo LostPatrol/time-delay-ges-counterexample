@@ -1,0 +1,41 @@
+% gains for the MCSS manuscript and its proof supplement.
+\subsection{Gain separation and smooth tests}\label{sec:gains}
+
+Integrate \eqref{eq:explicit-D} from zero history.
+The induced \(L^2\) gain is at most \(800L_S\), and
+\eqref{eq:coercive} supplies an \(L^2\)-to-peak history gain of
+\(L_S\sqrt{20000(2e^2+8)}\).
+For finite \(q>2\), use the bounded first-channel input of Online Resource~1,
+which produces alternating peaks \(\abs{p(t_n)}=M_n=\sqrt{10000+2n}\) with
+\(t_n=O(n+1)\) and resets to zero in less than one quarter of the delay.
+Let \(T_n'\) be the first hit of \(50\) in the
+reset after \(t_n\). With \(y=s_np\), \(y'\ge-f(y)-U\) on
+\([t_n,T_n']\), so the chain rule gives
+\begin{equation}\label{eq:descent}
+ \int_{t_n}^{T_n'} y(t)^q\,dt\ \ge\
+ H_q(M_n),\qquad H_q(M)=\int_{50}^{M}\frac{s^q}{f(s)+U}\,ds .
+\end{equation}
+For \eqref{eq:smooth-f}, \(f(s)+U\le C_0s^3\log^2 s\) on \(s\ge50\)
+for some fixed \(C_0\). Restricting the integral to \([M/2,M]\)
+yields
+\begin{equation}\label{eq:quantitative}
+ H_q(M)\ge c_q\,\frac{M^{q-2}}{(\log M)^2}\qquad(M\ge100)
+\end{equation}
+with \(c_q>0\). Truncate the input at \(T_N'\). For each \(N\),
+approximate this truncated input in \(L^1\) with a smooth input
+\(w^{(N)}\) of amplitude at most \(U\) supported in \((0,T_N'+1)\).
+For example, first remove an interval near \(0\) and then convolve
+with a compactly supported nonnegative approximate identity. Uniform
+finite-horizon dependence permits choosing the error so that the new
+state differs by at most \(1\) on \([0,T_N']\). This single tolerance
+works for every \(q\): on every descent the new state norm is at least
+\((49/50)y(t)\). The descents are disjoint. In the sum of their
+\(q\)-energies, the terms for \(\lceil N/2\rceil\le n\le N\), compared
+with \(\norm{w^{(N)}}_q^q\le U^q(T_N'+1)\), give a gain-ratio lower
+bound of order
+\[
+ \frac{N^{(q-2)/(2q)}}{(\log N)^{2/q}}\qquad(q>2).
+\]
+For \(q=\infty\) the smoothed response has peak at least \(M_N-1\),
+so the ratio is bounded below by \((M_N-1)/U\). All estimates concern
+the same vector field and the same sequence of smoothed inputs.

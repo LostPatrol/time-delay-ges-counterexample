@@ -1,0 +1,207 @@
+% Scalar drift certificate and quantitative energy-memory theorem.
+\section{A finite scalar certificate}\label{sec:scalar}
+
+For the scalar case of \eqref{eq:system}, let \(k^2=c_2/c_1\ge1\) and
+\(b_0=c_4/c_1\). Fix an input tolerance \(\varepsilon>0\) with
+\(b_0\varepsilon^2<1/4\), and choose bounds
+\begin{equation}\label{eq:contraction-envelopes}
+ m_*\ge\sqrt{k^2+b_0\varepsilon^2},\qquad
+ 0<a\le k^{-1}\sqrt{1/4-b_0\varepsilon^2}.
+\end{equation}
+Choose a delayed margin \(0<d<a\), a selected-face threshold
+\(0<\alpha\le a-d\), a current band width \(0<\rho<\alpha\),
+and a rate bound \(L\ge0\). The test requires that, for each
+\(A\in[0,m_*]^2\) with \(\max(A_+,A_-)\ge a-d\), there are signs
+\(\sigma,i\in\{-1,1\}\) with \(A_\sigma\ge\alpha\) satisfying
+\begin{equation}\tag{F}\label{eq:face}
+ i\sigma F(\sigma Rr,Rb)\le LR
+ \quad\left(
+ \begin{aligned}
+ &R>0,\quad A_\sigma-\rho\le r\le A_\sigma,\\[-2pt]
+ &-A_- -d\le b\le A_+ +d
+ \end{aligned}\right).
+\end{equation}
+The two signs encode the face being tested and the direction of
+crossing. Write
+\[
+ r_* = \alpha-\rho,\quad Q_* = \rho(\alpha-\rho/2),\quad
+ S = (c_2+c_4\varepsilon^2-c_1/4)/c_3,\quad \beta=\abs B\varepsilon .
+\]
+
+\begin{theorem}[Quantitative exponential input-energy memory]\label{thm:scalar}
+Suppose \(n=1\), \(B\ne0\), and \(F\) is locally Lipschitz,
+\(F(0,0)=0\), and definable with parameters in a fixed o-minimal
+expansion of the ordered real field. Assume \eqref{eq:E} for all
+continuous histories and locally square-integrable inputs.
+For each fixed \(\varepsilon,m_*,a\) as above, \eqref{eq:face} passes
+for some dyadic test with \(d=\rho=\eta\), \(\alpha=4\eta\),
+and \(L=1/\eta\), where \(\eta=2^{-j}\le a/8\).
+For any passing parameters set
+\begin{align}
+ J&=1+2\left\lfloor\frac{m_*-\alpha}{d}\right\rfloor,\qquad
+ N=1+\left\lfloor\frac{LS/r_*+\beta\sqrt S}{Q_*}\right\rfloor,\notag\\
+ T_*&=\tau\bigl[1+N(J+1)\bigr]+\frac{S}{r_*^2} .
+ \label{eq:explicit-T}
+\end{align}
+For every \(T\ge T_*\), the system satisfies
+\begin{equation}\label{eq:contract}
+ \int_0^T\abs w^2\le\varepsilon^2\norm{\phi}_\infty^2
+ \quad\Longrightarrow\quad \norm{x_T}_\infty\le\tfrac12\norm{\phi}_\infty .
+\end{equation}
+For all \(t\ge0\),
+\begin{equation}\tag{EM}\label{eq:memory}
+ \norm{x_t}_\infty^2\le
+ M e^{-\mu t}\norm{\phi}_\infty^2+
+ G\int_0^t e^{-\mu(t-s)}\abs{w(s)}^2\,ds ,
+\end{equation}
+where \(\mu=\log(4)/T\), \(M=4k^2\) and
+\(G=16k^2(k^2/\varepsilon^2+b_0)\).
+For a semialgebraic drift with an algebraic description and algebraic
+choices of \(m_*,a\), real quantifier elimination gives a terminating
+search for a passing certificate.
+\end{theorem}
+
+\subsection{Why a finite test succeeds}
+
+We use the following consequence of the scalar obstruction proof in
+Online Resource~1. Fix \(A_+,A_-\ge0\) with at least one positive
+entry. A sign \(\sigma\) is active when \(A_\sigma>0\). If both
+signs are active, there cannot be, for each active sign, sequences
+with both directions of divergence
+\begin{equation}\label{eq:drift-obstruction}
+r\to\infty,\quad b/r\to q_\sigma^\pm\in
+[-A_-/A_\sigma,A_+/A_\sigma],\qquad
+\sigma F(\sigma r,b)/r\to\pm\infty .
+\end{equation}
+When a single sign is active, the outward divergence already gives
+a contradiction. The result uses \eqref{eq:E} and definable choice,
+curve selection and uniform finiteness \cite[Chs.~3, 6--7]{vdd1998}.
+A scalar residual \(v\) is realized through the original input by
+\(w=B^\mathsf T v/\abs B^2\), which only rescales the input penalty.
+The one-sign proof uses a comparably sized delayed sample and a
+moving subsolution, with a separate argument for a zero limiting
+delayed ratio.
+
+In the two-sign proof, the divergent sequences yield definable
+inverse intervals for the drift. A graph of relative amplitudes
+then governs the backward construction of phases. If all cycles
+contract, the initial history shrinks relative to the last peak.
+On a unit-weight cycle, first fix a finite number \(n\) of
+phases and their local targets. Prescribe the last phase on
+short intervals of total length \(\tau/4\) and construct its
+predecessors backwards. A lift through a nondegenerate inverse
+interval preserves the prescribed predecessor after trimming.
+A lift through a singleton limiting interval transmits the
+normalized value and slope on the same intervals. Each step
+controls the residual on the entire phase.
+For a common set \(I\) of phase positions, the construction gives
+\[
+ |I|\ge\tau/8,\qquad
+ |\xi_j^R|\ge A_{\min} R/3\ \text{on }I,\qquad
+ \sum_{j=1}^n\int_0^\tau |v_j|^2\,ds\le\epsilon R^2 ,
+\]
+where \(v_j=(\xi_j^R)'-F(\xi_j^R,\xi_{j-1}^R)\) is the scalar
+residual and
+\(\|\xi_0^R\|_\infty\le2A_{\max}R+o(R)\).
+The waveforms have zero endpoints and form one actual trajectory.
+The common set contributes \(n\tau A_{\min}^2R^2/72\) to the
+state energy, which contradicts \eqref{eq:E} for \(n\) large
+enough. The number of phases and all lift parameters precede
+the limit \(R\to\infty\). The proof in Online Resource~1 supplies
+the input budget and the trimming estimate on these same phases.
+
+Suppose the dyadic tests fail for all eligible \(\eta_j\). Take an
+accumulation point \(A\) of violating pairs \(A^j\). Its largest
+entry is at least \(a>0\), since \(\max A^j\ge a-\eta_j\).
+For each active \(\sigma\) and direction \(i=\pm1\), eventually
+\(A_\sigma^j\ge4\eta_j\). Failure yields \(R_j,r_j,b_j\) in the
+specified ranges with \(i\sigma F(\sigma R_jr_j,R_jb_j)>R_j/\eta_j\).
+Local Lipschitzness and \(F(0,0)=0\) exclude bounded subsequences
+of \(R_j\), including arbitrarily small ones. Since \(r_j\to
+A_\sigma>0\), the current magnitude \(R_jr_j\) tends to infinity.
+Along a subsequence each delayed ratio \(b_j/r_j\) converges to
+the interval in \eqref{eq:drift-obstruction}, and the directed
+quotient diverges. This contradicts the corresponding obstruction.
+For algebraic data, \eqref{eq:face} is an ordered-field sentence
+over the graph of \(F\), with a finite disjunction over the sign
+choices. Quantifier elimination decides each test.
+
+\subsection{From the certificate to a contraction horizon}
+
+Suppose \eqref{eq:contract} fails with \(R=\norm{\phi}_\infty>0\)
+and choose \(t_*\in[T-\tau,T]\) with \(\abs{x(t_*)}>R/2\).
+By \eqref{eq:E}, \(\abs{x}/R\le m_*\) on \([-\tau,T]\) and the
+normalized state energy up to \(t_*\) is strictly below \(S\).
+Every history at \(0\le s\le T-\tau\) has norm greater than \(aR\).
+Indeed, restarting \eqref{eq:E} at a smaller history would give
+\(\abs{x(t_*)}^2/R^2\le k^2a^2+b_0\varepsilon^2\le1/4\).
+
+Let \(I\subset[0,T-\tau]\) be an interval with normalized state
+and input energies \(e_I=\int_I x^2/R^2\) and
+\(u_I=\int_I\abs w^2/R^2\). On a directed crossing of the band
+\([A_\sigma-\rho,A_\sigma]\) for \(y=\sigma x/R\) with delayed values
+in the range in \eqref{eq:face}, multiply the equation by \(i y\)
+and integrate. Using \(y\ge r_*\) on the crossing gives
+\[
+ Q_*\le\rho(A_\sigma-\rho/2)
+ \le (L/r_*)e_I+\abs B\sqrt{e_Iu_I} .
+\]
+We claim that the right-hand side is at least \(Q_*\) on every
+interval \(I\) of length at least \((J+1)\tau+e_I/r_*^2\).
+Otherwise the crossing estimate forbids a directed crossing in \(I\)
+whenever \eqref{eq:face} applies.
+
+Start with the signed upper bounds \(C_+=C_-=m_*\) on \(I\).
+Retain a subinterval and its signed bounds \(C\) at each step.
+An interval of length at least \(\tau\) contains a history with norm
+greater than \(aR\), so \(\max C>a\). The pair
+\(A_\pm=(C_\pm-d)_+\) passes the domain test and its padded delayed
+range includes \([-C_-,C_+]\). Remove the first \(\tau\) of the
+retained interval so subsequent delayed samples stay within the
+parent interval. For \(i=1\), retain the part from the first time
+\(y\le A_\sigma-\rho\) to the right end. For \(i=-1\), retain the part
+up to the last such time. The directed crossing bound gives
+\(y<A_\sigma\) on the new interval. The selected cap decreases
+by \(d\) and stays at least \(\alpha\).
+
+The discarded waiting strips are disjoint and have \(y>r_*\) in
+their interiors. If their cumulative energy is \(e_{\rm used}\),
+their cumulative length is at most \(e_{\rm used}/r_*^2\).
+At the \(j\)-th step, after removing the left delay interval, the
+remaining length is at least
+\((J+1-j)\tau+(e_I-e_{\rm used})/r_*^2\). For \(j\le J\), this is
+enough for a low value to exist, since staying above \(r_*\) would
+exceed the remaining energy. It also leaves at least one delay
+after waiting. There can be at most
+\(\lfloor(m_*-\alpha)/d\rfloor\) cuts on each sign. Completing \(J\)
+cuts would exceed this count, proving the claim.
+
+Let \(K=(J+1)\tau\). The continuous function
+\(t-r_*^{-2}\int_0^t x(s)^2/R^2\,ds\) on \([0,T-\tau]\) starts at
+zero and ends above \(NK\). Its first hits of \(jK\) give \(N\)
+consecutive intervals of length \(K+e_I/r_*^2\). Each incurs the
+claimed charge. Summing and using Cauchy--Schwarz over the intervals
+yields \(NQ_*\le LS/r_*+\beta\sqrt S\), contradicting the choice
+of \(N\). Zero history gives the zero solution under the input
+budget. Online Resource~1 obtains \(T_*<65\) for a polynomial
+drift at \(\varepsilon=1/64\) and gives two further bounds obtained
+from that drift.
+
+\subsection{From contraction to exponential memory}
+
+At times \(jT\) put \(a_j=\norm{x_{jT}}_\infty^2\) and
+\(E_j=\int_{jT}^{(j+1)T}|w|^2\).
+The restarted energy bound applies to the entire history with
+coefficient \(k^2\) on the initial squared norm, including any
+samples that predate the restart. The small-input contraction and
+the complementary bound imply
+\(a_{j+1}\le a_j/4+K_* E_j\), where \(K_*=k^2/\varepsilon^2+b_0\).
+On a final partial period \(jT\le t<(j+1)T\), iteration gives
+weights \(k^2 4^{-j}\) on \(a_0\) and
+\(k^2 K_* 4^{-(j-1-l)}\) on energy in block \(l<j\).
+The partial period has coefficient \(b_0\).
+Since \(e^{-\mu T}=1/4\), the initial weight is bounded by
+\(4k^2 e^{-\mu t}\) and the earlier block weights by
+\(16k^2 K_* e^{-\mu(t-s)}\) at each sample time \(s\) in their block.
+On the partial period the kernel is at least \(1/4\), and
+\(16k^2 K_*\ge4b_0\). This proves \eqref{eq:memory}.

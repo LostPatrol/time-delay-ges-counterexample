@@ -1,0 +1,139 @@
+% Sharp squared-record growth law on the same full-rank two-state system.
+\section{The sharp squared-record growth rate}\label{sec:peak}
+
+The smooth model in Section~\ref{sec:two-state} has a structural limit
+on how much the excitation coordinate can grow over one delay interval.
+Define
+\[
+ \Lambda=2(C-e\delta),\qquad
+ \mathcal P(T)=\max_{-1\le t\le T}\abs{p(t)},\qquad
+ U_1=\norm{w_1}_{L^\infty}.
+\]
+
+\begin{theorem}[Sharp rate for the excitation coordinate]\label{thm:sharp-peak}
+For every continuous history \(\phi=(\pi,\xi)\) and bounded vector
+input, the smooth logarithmic model satisfies
+\begin{equation}\label{eq:peak-upper}
+ \mathcal P(T)^2\le
+ \max\{\norm{\pi}_\infty^2,U_1^2\}+\Lambda\lceil T\rceil
+ \qquad(T\ge0).
+\end{equation}
+From zero history, for each \(\gamma\in(0,\Lambda)\), one bounded
+measurable vector input gives times \(t_n=n+O(1)\) with
+\(p(t_n)^2=M_0^2+\gamma n\) for a constant \(M_0>0\). In particular,
+\begin{equation}\label{eq:sharp-rate}
+\sup_{w\in L^\infty}\liminf_{T\to\infty}\frac{\mathcal P(T)^2}{T}
+=\sup_{w\in L^\infty}\limsup_{T\to\infty}\frac{\mathcal P(T)^2}{T}
+=\Lambda
+\end{equation}
+at zero history. Equation \eqref{eq:sharp-rate} allows a different
+finite input bound for each \(\gamma\).
+\end{theorem}
+
+\subsection{Upper estimate for every bounded input}
+
+The guard satisfies \(A_\sigma\le(P^2-p^2+\Lambda)/2\) for either
+sign, since \(\widetilde g_\sigma(P)\le P^2/2\), \(0\le k_\sigma\le C\)
+and \(\widetilde J\ge0\). Thus \(\Gamma=0\) when
+\(p^2\ge P^2+\Lambda\). On \([j,j+1]\), the delayed sample is
+bounded by \(\mathcal P(j)\). When \(\abs p\) is above
+\(\sqrt{\max\{\mathcal P(j)^2+\Lambda,U_1^2\}}\), its derivative is
+at most \(-\abs p+U_1\le0\) by \eqref{eq:example}.
+Applying the positive-part chain rule excludes an upward crossing
+of the level. Consequently
+\(\mathcal P(j+1)^2\le\max\{\mathcal P(j)^2+\Lambda,U_1^2\}\),
+and iteration gives \eqref{eq:peak-upper}.
+
+\subsection{Opening the guard at a prescribed gap}
+
+Fix \(\gamma\in(0,\Lambda)\), let
+\(\nu=(\Lambda-\gamma)/2\), \(a=\nu/4\), and choose \(Z\ge1\),
+\(J_0>0\) so that
+\[
+ 1-(1-e^{-1})Z\le-J_0,\qquad e\delta^2/(4J_0)\le\nu/4 .
+\]
+Set \(v=z+Z\). When \(0\le v(t)\le1\) and \(v(t-1)\ge0\),
+the argument \(j\) of \(\widetilde J\) is at most \(-J_0\).
+Rationalizing its numerator gives
+\(\widetilde J\le\delta^2/(4J_0)\), and \(G(z)=1\).
+Let \(s\) be the previous peak sign, \(sP\ge M-a/M\ge M/2\ge1\),
+and let the new sign be \(-s\), with
+\(10\le\abs p\le M_+=\sqrt{M^2+\gamma}\).
+The \(s\)-branch has \(k_s(p)=C\), \(k_s(P)=0\) and
+\(\widetilde g_s(P)=P^2/2\). It satisfies
+\begin{equation}\label{eq:tuned-guard}
+ A_s\ge (M^2-2a-M_+^2)/2+C-e\delta-e\widetilde J\ge\nu/2 .
+\end{equation}
+The full excitation gate is therefore at least \(S(\nu/2)>0\).
+
+\subsection{Reset and reproduction with bounded additive controls}
+
+After a peak \(p=sM\) with \(0\le v\le1\), use
+\(w_1=-sU\) up to the first zero of \(p\). Initially use
+\(w_2=A/h'(r)\) with \(A=10+20(Z+10)\), while \(z\le10\).
+Then \(z'=-z+p^2+A\), so \(z\ge-Z\) and either the reset finishes
+or \(z=10\) is reached within \(1/20\). In the second case set
+\(w_2=z/h'(r)\), so \(z'=p^2\) until the reset or a first \(z=11\).
+For \(10\le z\le11\) the excitation is zero and the signed
+amplitude \(y=sp\) follows \(y'=-f(y)-U\). The bound
+\(\int_0^\infty y^2/f(y)\,dy<1\) precludes the first \(z=11\),
+by changing variables in the decreasing solution. This part
+takes at most \(10/U+1/800\), using \(f(y)\ge4y^3\) for \(y\ge10\).
+Thus the reset finishes in less than \(1/10\) of a delay,
+with \(0\le v<Z+11\).
+
+On the zero hold, ramp and response, set
+\begin{equation}\label{eq:filter-bias}
+ w_2=-\{Z+(\lambda-1)v\}/h'(r),\qquad v'=-\lambda v+p^2 ,
+\end{equation}
+where \(\lambda\ge1\) satisfies \((Z+11)e^{-\lambda/2}\le1/4\).
+Hold \(p=0\) until \(t_n+1-\epsilon_0\), with
+\(\epsilon_0=10^{-3}\). The hold lasts more than \(1/2\) and
+brings \(v\) to at most \(1/4\). Ramp linearly to \(-s\,10\)
+over the last \(\epsilon_0\). Its exact first-channel input
+has magnitude at most \(U\), because the excitation is disabled
+below \(10\) and \(d_z=f\) in this range of \(z\).
+By \eqref{eq:filter-bias}, \(v\) increases by at most \(1/10\)
+on the ramp, giving \(v<1/2\) at its end, and stays nonnegative.
+
+Use the response window of length
+\(\Delta_M=a/[2M(f(M)+U)]\).
+At times \(t_n\) through \(t_n+\Delta_M\), \(sp\ge M-a/M\).
+On any downward traversal from \(M\) to this level,
+the damping and bounded first input give \(y'\ge-f(M)-U\),
+since excitation is outward. The traversal takes at least
+\(2\Delta_M\), also after overshoot by considering the last
+crossing of \(M\). Thus this delayed lower bound holds throughout
+the next response window. At \(t_n+1\) set \(w_1=-sU\).
+Until the hit of \(M_+\), \(y=-sp\ge10\). Also
+\(v\le1/2+M_+^2\Delta_M<1\) in the window for large \(M\).
+Then \eqref{eq:tuned-guard} applies. Since \(U-f(11)>1\),
+the sufficient activation level \(10+64/(K_0M^6)\) is reached
+within \(64/(K_0M^6)\) and cannot be crossed downwards.
+After activation \(y'\ge K S(\nu/2)(M/2)^7-f(M_+)\ge c_\gamma M^7\)
+for a fixed \(c_\gamma>0\) at large \(M\).
+Total activation and growth take \(O_\gamma(M^{-6})\).
+The window satisfies \(M^6\Delta_M\to\infty\) because
+\(f(M)=o(M^5)\), so the hit occurs for all \(M\) above some
+fixed threshold \(M_0\). At the hit, \(0\le v<1\).
+
+To seed \(M_0\) from zero history, first hold \(p=0\) under
+\eqref{eq:filter-bias} until \(v\le1/4\), then prescribe a ramp
+to \(M_0\) of duration at most \(1/(4M_0^2)\). Its first-input
+residual is bounded on this finite seed. The filter at the seed
+peak has \(v\le1/2\). In all phases \(v\ge0\), including the
+initial history. The filter inputs are bounded uniformly over
+the attained filter ranges since \(h'\ge1\). One can clip the
+auxiliary policies outside these ranges and solve up to each
+stopping event. Finite-horizon continuation follows from
+\eqref{eq:E}. Taking the policy values along the constructed
+solution yields an ordinary bounded time input.
+Successive peak gaps lie in \((1,1+\Delta_{M_n}]\), where
+\(M_n^2=M_0^2+\gamma n\). Since \(\Delta_M\le a/(8M^4)\), the
+excess over one delay is summable. Hence \(t_n=n+O(1)\).
+The running record between consecutive peaks is at least the
+earlier peak, so its lower limiting slope is at least \(\gamma\).
+The universal upper bound and the arbitrariness of \(\gamma\)
+give \eqref{eq:sharp-rate}. The tunable response uses \(f=o(y^5)\),
+which also holds for the semialgebraic damping powers used for
+prescribed higher gains.

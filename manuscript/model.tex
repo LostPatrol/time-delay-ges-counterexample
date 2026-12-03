@@ -1,0 +1,81 @@
+% model for the MCSS manuscript and its proof supplement.
+\subsection{Vector field and storage}
+
+Write \(x=(p,r)\), \(x(t-1)=(P,R_d)\), and set
+\(h(r)=r\sqrt{1+r^2}\), \(z=h(r)\). Write \(\pos{a}=\max(a,0)\) and let
+\(S\) be a nondecreasing saturation from \(0\) to \(1\), equal to \(0\)
+on \((-\infty,0]\) and \(1\) on \([1,\infty)\). For the smooth model
+use
+\begin{equation}\label{eq:smooth-f}
+ S(s)=\frac{e^{-1/s}}{e^{-1/s}+e^{-1/(1-s)}}\quad(0<s<1),
+ \qquad f(p)=p+4p(1+p^2)\log^2(e+p^2).
+\end{equation}
+Let \(L_S=\sup\abs{S'}\ge1\) and \(\delta=1/16\). For the fixed logarithmic model take
+\(C=10000\), \(U=2^{23}\), \(K=2^{40}\), \(K_0=2^{15}\), and \(D_0=128\).
+For each
+\(\sigma\in\{-1,1\}\), define
+\begin{align*}
+ g_\sigma(p)&=\tfrac12\pos{\sigma p}^2,\qquad
+ k_\sigma(p)=C S\bigl(\pos{-\sigma p}^2/100\bigr),\qquad
+ \widetilde g_\sigma(P)=\tfrac12P^2 S(\sigma P),\\
+ j&=h(r)-e^{-1}h(R_d),\qquad
+ J=\pos{j},\qquad \widetilde J=\tfrac12(j+\sqrt{j^2+\delta^2}),\\
+ A_\sigma&=\widetilde g_\sigma(P)+k_\sigma(p)-k_\sigma(P)
+             -\tfrac12p^2-e\widetilde J-e\delta,\qquad
+ \Gamma=1-\prod_{\sigma=\pm1}(1-S(A_\sigma)),\\
+ G(z)&=S((10-z)/4)+S((z-20)/10),\qquad m(z)=S((30-z)/10),\\
+ d_z(p)&=p+\bigl[m(z)+(1-m(z))S((\abs{p}-100)/100)\bigr](f(p)-p),\\
+ u(p,P)&=\operatorname{sgn}(p)S\bigl(K_0(1+P^2)^3(\abs{p}-10)\bigr).
+\end{align*}
+The vector field with two additive inputs is
+\begin{equation}\label{eq:example}
+\begin{aligned}
+ \dot p&=-d_z(p)+K(1+P^2)^{7/2}\Gamma G(z)u(p,P)+w_1,\\
+ \dot r&=\frac{-h(r)+p^2}{h'(r)}+w_2 .
+\end{aligned}
+\end{equation}
+The ramp defining \(S\) joins its constant branches with all derivatives
+flat. In \(k_\sigma\), this flatness absorbs the join at \(p=0\). The
+absolute value in \(d_z\) occurs inside a cutoff that vanishes near \(0\), and
+\(u\) vanishes on \(\abs{p}\le10\). The argument of the square root in
+\(\widetilde J\) is strictly positive and \(h'\ge1\). These facts give the
+asserted smoothness at all joins. The formulas give \(F(0,0)=0\) and the
+degree-seven growth bound, using the fifth-power upper bound on \(f\)
+established in the appendix. Definability follows from the formulas, and
+the o-minimality of \(\mathbb R_{\exp}\) is due to Wilkie~\cite{wilkie1996}.
+
+For a history \(\phi=(\pi,\xi)\), write \(p=\pi(0)\), \(r=\xi(0)\), and put
+\begin{align}
+ D_\theta&=\int_\theta^0 e^s\pi(s)^2\,ds-h(r)+e^\theta h(\xi(\theta)),
+ \label{eq:defect}\\
+ V(\phi)&=\max_{\substack{\sigma=\pm1\\-1\le\theta\le0}}
+ \left\{g_\sigma(\pi(\theta))+k_\sigma(p)-k_\sigma(\pi(\theta))
+             -\int_\theta^0\pi(s)^2\,ds+e\pos{D_\theta-\delta}\right\},
+ \label{eq:storage}\\
+ W(\phi)&=V(\phi)+\tfrac18r^2+\tfrac18\norm{\xi}_\infty^2 .
+ \label{eq:W}
+\end{align}
+The sign-dependent sample maximum in \eqref{eq:storage} is adapted
+from De Iuliis and Pepe's preprint (arXiv:2609.22491v1, Eq.~(9)). The weighted-history defect compensates for
+arbitrary initial filter histories and for perturbations of the filter
+coordinate. Uniform bounded-set Lipschitz estimates for the integrands and
+sample terms pass to the maximum. The current sample gives \(V\ge p^2/2\).
+Taking \(\sigma\) with \(\sigma\pi(\theta)\ge0\) gives
+\(\pi(\theta)^2\le 2V+2\int_\theta^0\pi(s)^2\,ds\). Backward Gr\"onwall
+yields \(\norm{\pi}_\infty^2\le2e^2V\). With \(H_\phi=\norm{\phi}_\infty\),
+\(\abs{h(v)}\le\abs v+v^2\) implies \(D_\theta\le3H_\phi^2+2H_\phi\).
+Using \(2H_\phi\le\delta+H_\phi^2/\delta\) and
+\(k_\sigma(p)\le100L_Sp^2\) gives
+\begin{equation}\label{eq:coercive}
+ \frac{\norm{\phi}_\infty^2}{2e^2+8}\le W(\phi)
+ \le (100L_S+58)\norm{\phi}_\infty^2 .
+\end{equation}
+
+The excitation is disabled whenever \(V=p^2/2\). Indeed,
+\(\int_{-1}^0\pi(s)^2\,ds\le e\bigl(J+\pos{D_{-1}-\delta}+\delta\bigr)\)
+by \eqref{eq:defect}. The \(\theta=-1\) sample in \eqref{eq:storage},
+\(\widetilde g_\sigma\le g_\sigma\), and
+\(J\le\widetilde J\le J+\delta/2\) yield
+\begin{equation}\label{eq:guard}
+ A_\sigma\le V(\phi)-p^2/2,\qquad \sigma=\pm1 .
+\end{equation}
